@@ -3,7 +3,6 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,7 +10,7 @@
 
 <!-- FAVICON -->
 <link rel="icon" type="image/jpeg"
-href="https://raw.githubusercontent.com/sunraxads/luciferpredictor/refs/heads/main/MM.jpeg">
+href="https://raw.githubusercontent.com/sunraxads/luciferpredictor/refs/heads/main/MM.jpeg?v=2">
 
 <!-- META PIXEL -->
 <script>
@@ -32,16 +31,17 @@ fbq('track', 'PageView');
 <img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=493975764970664&ev=PageView&noscript=1"/>
 </noscript>
-<!-- END META PIXEL -->
 
 <style>
 
 * {
+margin: 0;
+padding: 0;
 box-sizing: border-box;
 }
 
 body {
-margin: 0;
+min-height: 100vh;
 font-family: Arial, sans-serif;
 color: white;
 text-align: center;
@@ -56,7 +56,7 @@ background: linear-gradient(
 );
 
 background-size: 400% 400%;
-animation: bgmove 16s infinite;
+animation: bgmove 16s ease infinite;
 }
 
 @keyframes bgmove {
@@ -66,16 +66,19 @@ animation: bgmove 16s infinite;
 }
 
 .container {
-padding: 50px 20px;
+width: 100%;
+max-width: 600px;
+margin: auto;
+padding: 65px 20px 50px;
 }
 
-/* PROFILE IMAGE */
+/* PROFILE */
 
 .profile {
 position: relative;
-width: 140px;
-height: 140px;
-margin: auto;
+width: 160px;
+height: 160px;
+margin: 0 auto 25px;
 
 display: flex;
 align-items: center;
@@ -85,9 +88,7 @@ justify-content: center;
 .profile::before {
 content: "";
 position: absolute;
-
-width: 140px;
-height: 140px;
+inset: 0;
 
 border-radius: 50%;
 
@@ -100,42 +101,47 @@ background: conic-gradient(
 #feda75
 );
 
-animation: ringRotate 6s linear infinite;
+animation: ringRotate 5s linear infinite;
 }
 
 @keyframes ringRotate {
-0% { transform: rotate(0deg); }
-100% { transform: rotate(360deg); }
+to {
+transform: rotate(360deg);
+}
 }
 
 .profile img {
-width: 120px;
-height: 120px;
+width: 140px;
+height: 140px;
 
-object-fit: cover;
 border-radius: 50%;
-
 border: 5px solid #081f3f;
+
+object-fit: contain;
+background: #081f3f;
 
 position: relative;
 z-index: 2;
+display: block;
 }
 
-/* CHANNEL TEXT */
+/* CHANNEL NAME */
 
 .channel {
-font-size: 28px;
-font-weight: bold;
-margin-top: 20px;
+font-size: 34px;
+font-weight: 800;
+margin-top: 15px;
+letter-spacing: .3px;
 }
 
 .tagline {
-opacity: .8;
-margin-top: 5px;
+font-size: 16px;
+opacity: .85;
+margin-top: 9px;
 }
 
 .trust {
-margin-top: 12px;
+margin-top: 18px;
 font-size: 16px;
 color: #00ffc6;
 font-weight: bold;
@@ -144,25 +150,25 @@ font-weight: bold;
 /* TIMER */
 
 .timer {
-margin-top: 20px;
-color: #ff4d4d;
-font-size: 18px;
+margin-top: 25px;
+color: #ff5555;
+font-size: 19px;
 font-weight: bold;
 }
 
-/* TELEGRAM BUTTON */
+/* JOIN BUTTON */
 
 .join-btn {
 display: inline-flex;
 align-items: center;
 justify-content: center;
-gap: 10px;
+gap: 12px;
 
-margin-top: 25px;
-padding: 16px 30px;
+margin-top: 30px;
+padding: 18px 32px;
 
 background: #229ED9;
-border-radius: 40px;
+border-radius: 50px;
 
 font-size: 18px;
 font-weight: bold;
@@ -170,7 +176,7 @@ font-weight: bold;
 text-decoration: none;
 color: white;
 
-box-shadow: 0 0 18px rgba(34,158,217,.8);
+box-shadow: 0 0 22px rgba(34,158,217,.65);
 
 position: relative;
 overflow: hidden;
@@ -179,17 +185,17 @@ animation: pulse 2s infinite;
 }
 
 .join-btn img {
-width: 22px;
-height: 22px;
+width: 25px;
+height: 25px;
+display: block;
 }
 
 @keyframes pulse {
-0% { transform: scale(1); }
-50% { transform: scale(1.07); }
-100% { transform: scale(1); }
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.06); }
 }
 
-/* BUTTON SWEEP */
+/* BUTTON LIGHT EFFECT */
 
 .join-btn::after {
 content: "";
@@ -198,13 +204,13 @@ position: absolute;
 top: 0;
 left: -120%;
 
-width: 120%;
+width: 100%;
 height: 100%;
 
 background: linear-gradient(
 120deg,
 transparent,
-rgba(255,255,255,.7),
+rgba(255,255,255,.55),
 transparent
 );
 
@@ -214,53 +220,67 @@ animation: sweep 3.5s infinite;
 
 @keyframes sweep {
 0% { left: -120%; }
-60% { left: 120%; }
-100% { left: 120%; }
+60%, 100% { left: 120%; }
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
 
 .container {
-padding: 40px 15px;
+padding: 55px 18px 40px;
+}
+
+.profile {
+width: 145px;
+height: 145px;
+}
+
+.profile img {
+width: 125px;
+height: 125px;
 }
 
 .channel {
-font-size: 25px;
+font-size: 29px;
 }
 
-.join-btn {
-font-size: 16px;
-padding: 15px 22px;
+.tagline {
+font-size: 14px;
 }
 
 .trust {
 font-size: 14px;
 }
 
+.timer {
+font-size: 17px;
+}
+
+.join-btn {
+font-size: 16px;
+padding: 17px 24px;
+}
+
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="container">
 
-<!-- PROFILE IMAGE -->
+<!-- PROFILE LOGO -->
 
 <div class="profile">
-
 <img
 src="https://raw.githubusercontent.com/sunraxads/luciferpredictor/refs/heads/main/MM.jpeg"
 alt="Lucifer Predictor Logo"
 >
-
 </div>
 
-<!-- CHANNEL NAME -->
+<!-- BRAND NAME -->
 
 <div class="channel">
 Lucifer Predictor
@@ -274,13 +294,14 @@ Minimum Risk - Maximum Profit
 98% Accuracy | Trusted by 18k+ Traders
 </div>
 
-<!-- COUNTDOWN TIMER -->
+<!-- COUNTDOWN -->
 
 <div class="timer">
-Free Access Close in <span id="time">60</span>s
+Free Access Close in
+<span id="time">60</span>s
 </div>
 
-<!-- TELEGRAM JOIN BUTTON -->
+<!-- TELEGRAM BUTTON -->
 
 <a
 class="join-btn"
@@ -294,32 +315,29 @@ src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"
 alt="Telegram"
 >
 
-JOIN TELEGRAM CHANNEL
+<span>JOIN TELEGRAM CHANNEL</span>
 
 </a>
 
 </div>
 
-<!-- TIMER SCRIPT -->
+<!-- REDIRECT TIMER -->
 
 <script>
 
 let time = 60;
 
-let redirect =
+const redirect =
 "https://t.me/+ZYWryQdG1-c2ZWJl";
 
-const timerDisplay = document.getElementById("time");
+const timerDisplay =
+document.getElementById("time");
 
 const countdown = setInterval(function() {
-
-if (time > 0) {
 
 time--;
 
 timerDisplay.innerText = time;
-
-}
 
 if (time <= 0) {
 
